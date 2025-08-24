@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hj-playground"
+version = "0.1.0"
+description = "Playground repo with Docker container pool and threading utilities."
+readme = "AGENTS.md"
+requires-python = ">=3.10"
+authors = [{ name = "Contributors" }]
+license = { text = "Proprietary" }
+keywords = ["docker", "threading", "pool", "concurrency", "containers"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Developers",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+  "License :: Other/Proprietary License",
+]
+dependencies = [
+  "docker>=6.0",
+  "pydantic>=1.10,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+  "ruff",
+  "black",
+  "pre-commit",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/hj_playground"
+Repository = "https://github.com/your-org/hj_playground"
+Issues = "https://github.com/your-org/hj_playground/issues"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["sim_app*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+## Rely on Black defaults for include/exclude to avoid regex escaping issues
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["sim_app"]
+extend-exclude = [".venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle errors
+  "F",   # pyflakes
+  "I",   # isort
+  "UP",  # pyupgrade
+]
+ignore = []
+
+[tool.ruff.lint.pyupgrade]
+keep-runtime-typing = false
+
+[tool.ruff.lint.isort]
+known-first-party = ["sim_app"]
+combine-as-imports = true

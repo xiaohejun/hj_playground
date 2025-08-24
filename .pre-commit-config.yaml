@@ -1,0 +1,21 @@
+minimum_pre_commit_version: "2.20.0"
+default_stages: [commit]
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.5
+    hooks:
+      - id: ruff
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+  - repo: https://github.com/psf/black
+    rev: 24.8.0
+    hooks:
+      - id: black
+        args: ["--line-length=100"]
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        entry: bash -lc 'PYTHONPATH=. pytest -q'
+        language: system
+        pass_filenames: false
+        stages: [commit, push]

@@ -13,10 +13,12 @@ class SimTaskRunner(Generic[TExeSimEngine, TSimTask, TSimTaskRunnerState]):
     仿真任务运行器
     """
 
-    def __init__(self, engine: TExeSimEngine, task: TSimTask, first_state: TSimTaskRunnerState):
-        self._engine = engine
-        self._task = task
-        self._state = first_state  # TODO: 自己创建
+    ...
+
+    def __init__(self, engine: TExeSimEngine, task: TSimTask):
+        self._engine: TExeSimEngine = engine
+        self._task: TSimTask = task
+        self._state: TSimTaskRunnerState = first_state  # TODO: 自己创建
 
     @property
     def engine(self) -> TExeSimEngine:

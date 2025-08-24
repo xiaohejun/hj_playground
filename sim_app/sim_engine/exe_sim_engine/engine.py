@@ -7,6 +7,9 @@ if TYPE_CHECKING:
     from .settings import TExeSimEngineSettings
 
 
+TExecSimEngine = TypeVar("TExecSimEngine", bound="ExecSimEngine")
+
+
 class ExecSimEngine(Generic[TExeSimEngineSettings, TSimTaskRunner]):
     """
     可执行程序类型的仿真引擎
@@ -23,6 +26,3 @@ class ExecSimEngine(Generic[TExeSimEngineSettings, TSimTaskRunner]):
     @settings.setter
     def settings(self, value: TExeSimEngineSettings):
         self._settings = value
-
-
-TExecSimEngine = TypeVar("TExecSimEngine", bound=ExecSimEngine)

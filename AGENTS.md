@@ -33,4 +33,4 @@
 
 ## Security & Configuration Tips
 - Docker: requires a local Docker daemon. Avoid privileged containers; parameterize image, resource limits, and user via `ImageSpec`.
-- Settings: `ExeSimEngineSettings` reads from environment; override `name`, `version`, `image` via env vars (e.g., `IMAGE=python:3.11-slim`).
+- Settings: `ExeSimEngineSettings` reads from environment; override `name`, `version`, `image` via env vars (e.g., `IMAGE=python:3.13-slim`).

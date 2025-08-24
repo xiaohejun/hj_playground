@@ -42,17 +42,7 @@ test: venv ## 运行 pytest 测试
 	PYTHONPATH=. $(PYTEST) -q
 
 test-case: venv ## 列出所有测试并交互选择单例执行
-	@echo "Collecting tests..."
-	@set -euo pipefail; \
-	PYTHONPATH=. $(PYTEST) --collect-only -q > .pytest_nodeids; \
-	echo "可用测试用例："; \
-	nl -ba .pytest_nodeids; \
-	echo ""; \
-	read -p "输入序号或测试 nodeid（回车取消）：" sel; \
-	if [ -z "$$sel" ]; then echo "已取消"; exit 0; fi; \
-	if [[ "$$sel" =~ ^[0-9]+$$ ]]; then nodeid=$$(sed -n "$$sel p" .pytest_nodeids); else nodeid="$$sel"; fi; \
-	echo "Running: $$nodeid"; \
-	PYTHONPATH=. $(PYTEST) -q "$$nodeid"
+	PYTHONPATH=. $(PYTEST) $(file)::$(case)
 
 ci: ## 本地模拟 CI（lint + test）
 	$(MAKE) lint
@@ -72,3 +62,6 @@ pre-commit-run: venv ## 对全部文件运行 pre-commit
 
 clean: ## 清理缓存与构建产物
 	rm -rf .pytest_cache .ruff_cache **/__pycache__ .pytest_nodeids
+
+generate-exe-sim-engine-code: venv ## 生成模拟引擎代码框架
+	$(PY) ${CURDIR}/script/ge_sim_engine.py

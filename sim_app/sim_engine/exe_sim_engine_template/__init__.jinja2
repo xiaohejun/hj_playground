@@ -1,0 +1,13 @@
+from __future__ import annotations
+
+from typing import TypeVar
+from uuid import UUID
+
+from pydantic import BaseModel
+
+class {{ name }}SimTask(BaseModel):
+    """
+    {{ name }}仿真任务
+    """
+    id: UUID
+    name: str = "{{ name }}仿真任务"

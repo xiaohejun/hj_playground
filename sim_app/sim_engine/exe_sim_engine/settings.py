@@ -4,9 +4,10 @@
 
 from __future__ import annotations
 
-from typing import TypeVar
 
 from pydantic import BaseSettings
+
+from sim_app.infrastructure.docker.image import ImageSpec
 
 
 class ExeSimEngineSettings(BaseSettings):
@@ -15,8 +16,4 @@ class ExeSimEngineSettings(BaseSettings):
     """
 
     name: str
-    version: str
-    image: str
-
-
-TExeSimEngineSettings = TypeVar("TExeSimEngineSettings", bound=ExeSimEngineSettings)
+    image_spec: ImageSpec

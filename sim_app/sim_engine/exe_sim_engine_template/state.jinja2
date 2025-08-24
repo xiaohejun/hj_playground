@@ -1,0 +1,63 @@
+"""
+{{ name }}仿真任务运行状态
+"""
+
+from __future__ import annotations
+
+from typing import overload, TYPE_CHECKING
+from sim_app.sim_engine.exe_sim_engine.state import (
+    SimTaskPreparingRunState,
+    SimTaskRunningState,
+    SimTaskProcessingResultState,
+    SimTaskFinishedState,
+)
+if TYPE_CHECKING:
+    from .runner import {{ name }}SimTaskRunner
+
+
+
+class {{ name }}SimTaskFinishedState(
+    SimTaskFinishedState["{{ name }}SimTaskRunner"]
+):
+    def _handle(self) -> None:
+        """
+        TODO: 处理任务完成状态
+        """
+        pass
+
+
+class {{ name }}SimTaskProcessingResultState(
+    SimTaskProcessingResultState["{{ name }}SimTaskRunner", {{ name }}SimTaskFinishedState]
+):
+    _next_state_cls = {{ name }}SimTaskFinishedState
+
+    def _handle(self) -> None:
+        """
+        TODO: 处理任务处理结果状态
+        """
+        pass
+
+
+class {{ name }}SimTaskRunningState(
+    SimTaskRunningState["{{ name }}SimTaskRunner", {{ name }}SimTaskProcessingResultState]
+):
+    _next_state_cls = {{ name }}SimTaskProcessingResultState
+    
+    def _handle(self) -> None:
+        """
+        TODO: 处理任务运行状态
+        """
+        pass
+
+
+class {{ name }}SimTaskPreparingRunState(
+    SimTaskPreparingRunState["{{ name }}SimTaskRunner", {{ name }}SimTaskRunningState]
+):
+    _next_state_cls = {{ name }}SimTaskRunningState
+
+    def _handle(self) -> None:
+        """
+        TODO: 处理任务准备运行状态
+        """
+        pass
+

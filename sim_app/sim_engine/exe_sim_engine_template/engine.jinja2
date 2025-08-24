@@ -1,0 +1,17 @@
+"""
+{{ name }}仿真引擎
+"""
+
+from __future__ import annotations
+
+from sim_app.sim_engine.exe_sim_engine.engine import ExeSimEngine
+from .settings import {{ name }}SimEngineSettings
+from .runner import {{ name }}SimTaskRunner
+
+
+class {{ name }}SimEngine(ExeSimEngine[{{ name }}SimEngineSettings, {{ name }}SimTaskRunner]):
+    """
+    {{ name }}仿真引擎
+    """
+
+    _runner_cls = {{ name }}SimTaskRunner

@@ -1,18 +1,23 @@
+"""
+仿真任务运行状态模块
+"""
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from enum import Enum
-from typing import TYPE_CHECKING, ClassVar, Generic, TypeVar
+from typing import ClassVar, final
 
-from sim_app.sim_engine.exe_sim_engine import TSimTask
+from .typing import (
+    SimTaskRunnerT,
+    SimTaskPreparingRunStateT,
+    SimTaskRunningStateT,
+    SimTaskProcessingResultStateT,
+    SimTaskFinishedStateT,
+)
 
-if TYPE_CHECKING:
-    from .runner import TSimTaskRunner
 
-TSimTaskRunnerState = TypeVar("TSimTaskRunnerState", bound="SimTaskRunnerState")
-
-
-class SimTaskRunnerState(ABC, Generic[TSimTaskRunner, TSimTaskRunnerState]):
+class SimTaskRunnerState[SimTaskRunnerT, SimTaskRunnerStateT](ABC):
     """
     The base State class declares methods that all Concrete State should
     implement and also provides a backreference to the SimTaskRunner object,
@@ -21,14 +26,33 @@ class SimTaskRunnerState(ABC, Generic[TSimTaskRunner, TSimTaskRunnerState]):
     """
 
     _name: ClassVar[str]
-    _next_state_cls: ClassVar[type[TSimTaskRunnerState]] | None = None
+    _next_state_cls: ClassVar[type[SimTaskRunnerStateT]] | None = None
 
     @property
-    def context(self) -> TSimTaskRunner:
+    def name(self) -> str:
+        """_summary_
+
+        Returns:
+            str: _description_
+        """
+        return self._name
+
+    @property
+    def context(self) -> SimTaskRunnerT:
+        """_summary_
+
+        Returns:
+            SimTaskRunnerT: _description_
+        """
         return self._context
 
     @context.setter
-    def context(self, context: TSimTaskRunner) -> None:
+    def context(self, context: SimTaskRunnerT) -> None:
+        """_summary_
+
+        Args:
+            context (SimTaskRunnerT): _description_
+        """
         self._context = context
 
     @abstractmethod
@@ -36,9 +60,8 @@ class SimTaskRunnerState(ABC, Generic[TSimTaskRunner, TSimTaskRunnerState]):
         """
         处理当前状态
         """
-        ...
 
-    @abstractmethod
+    @final
     def handle(self) -> None:
         """
         当前状态下需要执行的操作
@@ -53,34 +76,66 @@ class SimTaskRunnerStateName(str, Enum):
     仿真任务运行状态名称
     """
 
+    INITIAL = "initial"
     PREPARING_RUN = "preparing_run"
     RUNNING = "running"
     PROCESSING_RESULT = "processing_result"
     FINISHED = "finished"
 
 
-TSimTaskPreparingRunState = TypeVar("TSimTaskPreparingRunState", bound="SimTaskPreparingRunState")
-TSimTaskRunningState = TypeVar("TSimTaskRunningState", bound="SimTaskRunningState")
-TSimTaskProcessingResultState = TypeVar(
-    "TSimTaskProcessingResultState", bound="SimTaskProcessingResultState"
-)
-TSimTaskFinishedState = TypeVar("TSimTaskFinishedState", bound="SimTaskFinishedState")
+class SimTaskFinishedState(SimTaskRunnerState[SimTaskRunnerT, None]):
+    """_summary_
 
+    Args:
+        SimTaskRunnerState (_type_): _description_
+    """
 
-class SimTaskPreparingRunState(SimTaskRunnerState):
-    _name = SimTaskRunnerStateName.PREPARING_RUN
-    _next_state_cls: ClassVar[type[TSimTaskRunningState]]
-
-
-class SimTaskRunningState(SimTaskRunnerState):
-    _name = SimTaskRunnerStateName.RUNNING
-    _next_state_cls: ClassVar[type[TSimTaskProcessingResultState]]
-
-
-class SimTaskProcessingResultState(SimTaskRunnerState):
-    _name = SimTaskRunnerStateName.PROCESSING_RESULT
-    _next_state_cls: ClassVar[type[TSimTaskFinishedState]]
-
-
-class SimTaskFinishedState(SimTaskRunnerState):
     _name = SimTaskRunnerStateName.FINISHED
+
+
+class SimTaskProcessingResultState(SimTaskRunnerState[SimTaskRunnerT, SimTaskFinishedStateT]):
+    """_summary_
+
+    Args:
+        SimTaskRunnerState (_type_): _description_
+    """
+
+    _name = SimTaskRunnerStateName.PROCESSING_RESULT
+    _next_state_cls: ClassVar[type[SimTaskFinishedStateT]]
+
+
+class SimTaskRunningState(SimTaskRunnerState[SimTaskRunnerT, SimTaskProcessingResultStateT]):
+    """_summary_
+
+    Args:
+        SimTaskRunnerState (_type_): _description_
+    """
+
+    _name = SimTaskRunnerStateName.RUNNING
+    _next_state_cls: ClassVar[type[SimTaskProcessingResultStateT]]
+
+
+class SimTaskPreparingRunState(SimTaskRunnerState[SimTaskRunnerT, SimTaskRunningStateT]):
+    """_summary_
+
+    Args:
+        SimTaskRunnerState (_type_): _description_
+    """
+
+    _name = SimTaskRunnerStateName.PREPARING_RUN
+    _next_state_cls: ClassVar[type[SimTaskRunningStateT]]
+
+
+class SimTaskInitialState(SimTaskRunnerState[SimTaskRunnerT, SimTaskPreparingRunStateT]):
+    """_summary_
+
+    Args:
+        SimTaskRunnerState (_type_): _description_
+    """
+
+    _name = SimTaskRunnerStateName.INITIAL
+    _next_state_cls: ClassVar[type[SimTaskPreparingRunStateT]]
+
+    @final
+    def _handle(self) -> None:
+        pass

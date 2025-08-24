@@ -7,13 +7,13 @@ name = "hj-playground"
 version = "0.1.0"
 description = "Playground repo with Docker container pool and threading utilities."
 readme = "AGENTS.md"
-requires-python = ">=3.10"
+requires-python = ">=3.13.5,<3.14"
 authors = [{ name = "Contributors" }]
 license = { text = "Proprietary" }
 keywords = ["docker", "threading", "pool", "concurrency", "containers"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.13",
   "Operating System :: OS Independent",
   "Intended Audience :: Developers",
   "Topic :: Software Development :: Libraries",
@@ -46,12 +46,12 @@ include = ["sim_app*"]
 
 [tool.black]
 line-length = 100
-target-version = ["py310"]
+target-version = ["py313"]
 ## Rely on Black defaults for include/exclude to avoid regex escaping issues
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py313"
 src = ["sim_app"]
 extend-exclude = [".venv", "build", "dist"]
 

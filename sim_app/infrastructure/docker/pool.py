@@ -145,19 +145,11 @@ class DockerConatainerPoolMgr:
         self._client = docker.from_env()
         self._pools: ThreadSafeDict[str, DockerContainerPool] = ThreadSafeDict()
 
-    def register_pool(self, image_spec: ImageSpec) -> NoReturn:
+    def register_pool(self, image_spec: ImageSpec) -> DockerContainerPool:
         """
-        注册一个容器池，如果已经存在则什么都不做, TODO: 已经存在则更新?
+        注册一个容器池，如果已经存在则什么都不做
         """
+        logger.info("Registering pool for image %s", image_spec.image)
         default_pool = DockerContainerPool(self._client, image_spec)
-        self._pools.put_if_absent(image_spec.image, default_pool)
-
-    def get_container(self, image: str) -> Generator[DockerContainer]:
-        """
-        从image的容器池获取一个容器，如果不存在则抛出异常
-        """
-        if image not in self._pools:
-            raise ValueError(f"Image {image} not registered in pool manager")
-        pool = self._pools[image]
-        with pool.get_container() as container:
-            yield container
+        _, pool = self._pools.put_if_absent(image_spec.image, default_pool)
+        return pool

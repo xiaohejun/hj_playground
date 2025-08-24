@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 from sim_app.sim_engine.exe_sim_engine.runner import SimTaskRunner
-from . import ExampleSimTask
+from .task import ExampleSimTask
 from .state import ExampleSimTaskPreparingRunState
 
 if TYPE_CHECKING:

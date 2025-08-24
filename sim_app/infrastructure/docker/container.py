@@ -22,14 +22,14 @@ class DockerContainer:
         """
         self._container = container
 
-    def exec_command(self, command: str) -> tuple[int, str]:
+    def exec_command(self, command: str | list[str]) -> tuple[int, str]:
         """
         执行命令,返回退出码和输出
         """
         exec_result = self._container.exec_run(command)
         return exec_result.exit_code, exec_result.output.decode("utf-8")
 
-    def exec_command_stream(self, command: str) -> Generator[tuple[str, str]]:
+    def exec_command_stream(self, command: str | list[str]) -> Generator[tuple[str, str]]:
         """
         执行命令,返回stdout, stderr的输出流
         """

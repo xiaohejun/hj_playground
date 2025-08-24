@@ -1,13 +1,11 @@
-from __future__ import annotations
+from .task import {{ name }}SimTask
+from .settings import {{ name }}SimEngineSettings
+from .engine import {{ name }}SimEngine
+from .runner import {{ name }}SimTaskRunner
 
-from typing import TypeVar
-from uuid import UUID
-
-from pydantic import BaseModel
-
-class {{ name }}SimTask(BaseModel):
-    """
-    {{ name }}仿真任务
-    """
-    id: UUID
-    name: str = "{{ name }}仿真任务"
+__all__ = [
+    "{{ name }}SimTask",
+    "{{ name }}SimEngineSettings",
+    "{{ name }}SimEngine",
+    "{{ name }}SimTaskRunner",
+]

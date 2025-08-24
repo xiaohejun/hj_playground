@@ -60,6 +60,9 @@ class DockerContainerPool(AbstractContextManager):
         """
         while not self._queue.empty():
             container = self._queue.get()
+            logger.info(
+                "Removing container %s from image %s", container.short_id, self._image_spec.image
+            )
             container.remove(force=True)
 
     def _create_container(self) -> DockerContainer:
@@ -136,7 +139,7 @@ class DockerContainerPool(AbstractContextManager):
         return containers
 
 
-class DockerConatainerPoolMgr:
+class DockerConatainerPoolMgr(AbstractContextManager):
     """
     Docker容器池管理器
     """
@@ -153,3 +156,19 @@ class DockerConatainerPoolMgr:
         default_pool = DockerContainerPool(self._client, image_spec)
         _, pool = self._pools.put_if_absent(image_spec.image, default_pool)
         return pool
+
+    def get_pool(self, image_spec: ImageSpec) -> DockerContainerPool:
+        """
+        获取一个容器池
+        """
+        pool = self._pools.get(image_spec.image)
+        if pool is None:
+            raise ValueError(f"Pool for image {image_spec.image} not found")
+        return pool
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        """
+        关闭所有容器池
+        """
+        for pool in self._pools.values():
+            pool.close()

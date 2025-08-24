@@ -5,9 +5,9 @@
 from __future__ import annotations
 
 import logging
-from typing import final
 
 from .state import SimTaskInitialState
+
 
 logger = logging.getLogger(__name__)
 
@@ -19,17 +19,10 @@ class SimTaskRunner[ExeSimEngineT, SimTaskT, SimTaskRunnerStateT]:
 
     _first_state_cls: type[SimTaskRunnerStateT]
 
-    def __init__(self, engine: ExeSimEngineT):
+    def __init__(self, engine: ExeSimEngineT, sim_task: SimTaskT):
         self._engine: ExeSimEngineT = engine
-        self._task: SimTaskT
+        self._sim_task: SimTaskT = sim_task
         self._state = SimTaskInitialState()
-
-    @final
-    def run(self, task: SimTaskT):
-        """
-        运行仿真任务
-        """
-        self._task = task
         self.transition_to(self._first_state_cls())
 
     @property
@@ -43,23 +36,14 @@ class SimTaskRunner[ExeSimEngineT, SimTaskT, SimTaskRunnerStateT]:
         return self._engine
 
     @property
-    def task(self) -> SimTaskT:
+    def sim_task(self) -> SimTaskT:
         """
         获取仿真任务
 
         Returns:
             SimTaskT: 仿真任务
         """
-        return self._task
-
-    @property
-    def state(self) -> SimTaskRunnerStateT:
-        """_summary_
-
-        Returns:
-            SimTaskRunnerStateT: _description_
-        """
-        return self._state
+        return self._sim_task
 
     def transition_to(self, state: SimTaskRunnerStateT):
         """

@@ -20,12 +20,13 @@ class ExeSimEngine(Generic[ExeSimEngineSettingsT, SimTaskRunnerT]):
         SimTaskRunnerT (_type_): _description_
     """
 
-    _runner_cls: type[SimTaskRunnerT]
-
-    def __init__(self, settings: ExeSimEngineSettingsT, pool_mgr: DockerConatainerPoolMgr):
+    def __init__(
+        self,
+        settings: ExeSimEngineSettingsT,
+        pool_mgr: DockerConatainerPoolMgr,
+    ):
         self._settings: ExeSimEngineSettingsT = settings
         self._container_pool = pool_mgr.register_pool(self._settings.image_spec)
-        self._runner: SimTaskRunnerT = self._runner_cls(self)
 
     @property
     def container_pool(self) -> DockerContainerPool:
@@ -35,15 +36,6 @@ class ExeSimEngine(Generic[ExeSimEngineSettingsT, SimTaskRunnerT]):
             DockerConatainerPoolMgr: _description_
         """
         return self._container_pool
-
-    @property
-    def runner(self) -> SimTaskRunnerT:
-        """_summary_
-
-        Returns:
-            SimTaskRunnerT: _description_
-        """
-        return self._runner
 
     @property
     def settings(self) -> ExeSimEngineSettingsT:

@@ -14,7 +14,8 @@ from sim_app.sim_engine.exe_sim_engine.state import (
 if TYPE_CHECKING:
     from .runner import {{ name }}SimTaskRunner
 
-
+import logging
+logger = logging.getLogger(__name__)
 
 class {{ name }}SimTaskFinishedState(
     SimTaskFinishedState["{{ name }}SimTaskRunner"]
@@ -47,7 +48,16 @@ class {{ name }}SimTaskRunningState(
         """
         TODO: 处理任务运行状态
         """
-        pass
+        with self.context.engine.container_pool.get_container() as container:
+            for out, err in container.exec_command_stream(
+                [
+                    "python",
+                    "-c",
+                    "import time;\nfor i in range(3):\n    time.sleep(1)\n    print(i)",
+                ]
+            ):
+                logger.info("stdout: %s", out)
+                logger.error("stderr: %s", err)
 
 
 class {{ name }}SimTaskPreparingRunState(

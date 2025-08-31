@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>文件上传演示</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .upload-container { border: 2px dashed #ccc; padding: 20px; text-align: center; margin-bottom: 20px; }
+        .progress-container { margin-top: 20px; }
+        .progress-bar { height: 20px; background-color: #f0f0f0; border-radius: 10px; overflow: hidden; }
+        .progress { height: 100%; background-color: #4caf50; width: 0%; transition: width 0.3s; }
+        .status { margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>文件上传演示</h1>
+    
+    <div class="upload-container">
+        <input type="file" id="fileInput">
+        <button onclick="startUpload()">开始上传</button>
+    </div>
+    
+    <div class="progress-container" id="progressContainer" style="display: none;">
+        <h3>上传进度</h3>
+        <div class="progress-bar">
+            <div class="progress" id="progressBar"></div>
+        </div>
+        <div class="status" id="status">准备中...</div>
+        <div id="details"></div>
+    </div>
+
+    <script>
+        let uploadId = null;
+        let ws = null;
+        
+        function startUpload() {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('请选择文件');
+                return;
+            }
+            
+            // 显示进度容器
+            document.getElementById('progressContainer').style.display = 'block';
+            document.getElementById('status').textContent = '准备上传...';
+            
+            // 创建FormData
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            // 发起上传请求
+            fetch('/upload', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                uploadId = data.upload_id;
+                document.getElementById('status').textContent = `上传ID: ${uploadId}`;
+                
+                // 连接到WebSocket获取实时进度
+                connectWebSocket(uploadId);
+            })
+            .catch(error => {
+                console.error('上传错误:', error);
+                document.getElementById('status').textContent = '上传失败: ' + error.message;
+            });
+        }
+        
+        function connectWebSocket(uploadId) {
+            // 创建WebSocket连接
+            ws = new WebSocket(`ws://${window.location.host}/ws/progress/${uploadId}`);
+            
+            ws.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                updateProgress(data);
+            };
+            
+            ws.onclose = function() {
+                console.log('WebSocket连接关闭');
+            };
+            
+            ws.onerror = function(error) {
+                console.error('WebSocket错误:', error);
+            };
+        }
+        
+        function updateProgress(data) {
+            const progress = data.progress;
+            const uploadedSize = formatFileSize(data.uploaded_size);
+            const totalSize = formatFileSize(data.file_size);
+            
+            // 更新进度条
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            
+            // 更新状态信息
+            document.getElementById('status').textContent = 
+                `上传中: ${progress.toFixed(2)}% (${uploadedSize} / ${totalSize})`;
+            
+            document.getElementById('details').innerHTML = `
+                <p>状态: ${data.status}</p>
+                <p>已上传: ${uploadedSize} / ${totalSize}</p>
+            `;
+            
+            if (data.status === 'completed') {
+                document.getElementById('status').textContent = '上传完成!';
+                if (ws) ws.close();
+            } else if (data.status === 'failed') {
+                document.getElementById('status').textContent = '上传失败';
+                if (ws) ws.close();
+            }
+        }
+        
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            else if (bytes < 1048576) return (bytes / 1024).toFixed(2) + ' KB';
+            else return (bytes / 1048576).toFixed(2) + ' MB';
+        }
+    </script>
+</body>
+</html>

@@ -6,7 +6,7 @@ from collections.abc import Generator
 
 from docker.models.containers import Container
 
-from sim_app.design_pattern.delegator import delegate_to
+from app.design_pattern.delegator import delegate_to
 
 
 @delegate_to(Container, "_container")

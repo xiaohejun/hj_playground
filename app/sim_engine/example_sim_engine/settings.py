@@ -3,8 +3,9 @@ Example仿真引擎配置
 """
 
 from __future__ import annotations
-from sim_app.sim_engine.exe_sim_engine.settings import ExeSimEngineSettings
-from sim_app.infrastructure.docker.image import ImageSpec
+from app.sim_engine.exe_sim_engine.settings import ExeSimEngineSettings
+from app.infrastructure.docker.image import ImageSpec
+
 
 class ExampleSimEngineSettings(ExeSimEngineSettings):
     """

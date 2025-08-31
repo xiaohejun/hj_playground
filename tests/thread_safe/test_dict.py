@@ -1,6 +1,6 @@
 import threading
 
-from sim_app.thread_safe.dict import ThreadSafeDict
+from app.thread_safe.dict import ThreadSafeDict
 
 
 def test_set_and_get():

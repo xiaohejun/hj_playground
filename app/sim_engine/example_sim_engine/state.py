@@ -5,21 +5,22 @@ Example仿真任务运行状态
 from __future__ import annotations
 
 from typing import overload, TYPE_CHECKING
-from sim_app.sim_engine.exe_sim_engine.state import (
+from app.sim_engine.exe_sim_engine.state import (
     SimTaskPreparingRunState,
     SimTaskRunningState,
     SimTaskProcessingResultState,
     SimTaskFinishedState,
 )
+
 if TYPE_CHECKING:
     from .runner import ExampleSimTaskRunner
 
 import logging
+
 logger = logging.getLogger(__name__)
 
-class ExampleSimTaskFinishedState(
-    SimTaskFinishedState["ExampleSimTaskRunner"]
-):
+
+class ExampleSimTaskFinishedState(SimTaskFinishedState["ExampleSimTaskRunner"]):
     def _handle(self) -> None:
         """
         TODO: 处理任务完成状态
@@ -43,7 +44,7 @@ class ExampleSimTaskRunningState(
     SimTaskRunningState["ExampleSimTaskRunner", ExampleSimTaskProcessingResultState]
 ):
     _next_state_cls = ExampleSimTaskProcessingResultState
-    
+
     def _handle(self) -> None:
         """
         TODO: 处理任务运行状态
@@ -70,4 +71,3 @@ class ExampleSimTaskPreparingRunState(
         TODO: 处理任务准备运行状态
         """
         pass
-

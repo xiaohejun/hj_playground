@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 from typing import Generic
-from sim_app.infrastructure.docker.pool import DockerConatainerPoolMgr, DockerContainerPool
+from app.infrastructure.docker.pool import DockerConatainerPoolMgr, DockerContainerPool
 
 
 from .typing import ExeSimEngineSettingsT, SimTaskRunnerT

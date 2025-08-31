@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from pydantic import BaseSettings
 
-from sim_app.infrastructure.docker.image import ImageSpec
+from app.infrastructure.docker.image import ImageSpec
 
 
 class ExeSimEngineSettings(BaseSettings):

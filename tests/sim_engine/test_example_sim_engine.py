@@ -1,6 +1,6 @@
 from uuid import uuid4
-from sim_app.infrastructure.docker.pool import DockerConatainerPoolMgr
-from sim_app.sim_engine.example_sim_engine import (
+from app.infrastructure.docker.pool import DockerConatainerPoolMgr
+from app.sim_engine.example_sim_engine import (
     ExampleSimEngine,
     ExampleSimTaskRunner,
     ExampleSimEngineSettings,

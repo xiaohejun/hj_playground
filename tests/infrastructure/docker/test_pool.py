@@ -4,8 +4,8 @@ from collections.abc import Generator
 import docker
 import pytest
 
-from sim_app.infrastructure.docker.image import ImageSpec
-from sim_app.infrastructure.docker.pool import DockerContainerPool
+from app.infrastructure.docker.image import ImageSpec
+from app.infrastructure.docker.pool import DockerContainerPool
 
 logger = logging.getLogger(__name__)
 

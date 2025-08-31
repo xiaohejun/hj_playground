@@ -15,7 +15,7 @@ from typing import Any, NoReturn
 import docker
 from docker.models.containers import Container
 
-from sim_app.thread_safe.dict import ThreadSafeDict
+from app.thread_safe.dict import ThreadSafeDict
 
 from .container import DockerContainer
 from .image import ImageSpec
